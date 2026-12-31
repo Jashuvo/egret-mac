@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    name: Tests of the core
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: Find the disk with the most room, since the tests make whole made-up disks
+        run: |
+          sudo mkdir -p /mnt/egret && sudo chown "$USER" /mnt/egret
+          room() { df -Pk "$1" | awk 'NR == 2 { print $4 }'; }
+          if [ "$(room /mnt/egret)" -gt "$(room /var/tmp)" ]; then echo ROOM=/mnt/egret; else echo ROOM=/var/tmp; fi >> "$GITHUB_ENV"
+      - run: EGRET_TMP="$ROOM" scripts/test.sh
+  app:
+    name: Build the Mac app
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v6
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: scripts/build-app.sh

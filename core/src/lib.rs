@@ -1,0 +1,32 @@
+//! Everything Egret knows and decides, with no part of macOS in it, so that all of it can be tried on made-up
+//! disks. The app side draws it and carries messages to macOS.
+pub mod apps;
+pub mod bulk;
+pub mod clean;
+pub mod desk;
+pub mod disk;
+pub mod draw;
+pub mod facts;
+pub mod find;
+pub mod fmt;
+pub mod grow;
+pub mod guard;
+pub mod json;
+pub mod keep;
+pub mod known;
+pub mod live;
+pub mod notice;
+pub mod place;
+pub mod projects;
+pub mod remove;
+pub mod ring;
+pub mod roster;
+pub mod rules;
+pub mod scan;
+pub mod scene;
+pub mod sniff;
+pub mod squeeze;
+pub mod talks;
+pub mod tools;
+pub mod tree;
+pub mod view;

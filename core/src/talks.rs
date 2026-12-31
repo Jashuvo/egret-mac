@@ -61,6 +61,8 @@ pub struct Talk {
     pub logs: Vec<Bit>,
     /// About how much room that would save.
     pub save: u64,
+    /// Files in it that are more than talk: pictures, films, documents and whatever else was made there.
+    pub made: u64,
 }
 
 /// A conversation that something wrote to so lately may still be going on.
@@ -73,6 +75,10 @@ const WORTH: u64 = 128 * KB;
 impl Talk {
     pub fn warm(&self, now: i64) -> bool {
         now - self.used < WARM
+    }
+    /// Why it should not go along with others, when it may hold something nobody has elsewhere.
+    pub fn holds(&self) -> Option<String> {
+        (self.made > 0).then(|| format!("It holds {} made in it, such as pictures, films or documents. Save what you need, then remove this one by itself.", count(self.made, "file")))
     }
     /// The short name of its project.
     pub fn about(&self, mac: &Mac) -> String {
@@ -122,6 +128,12 @@ pub fn is_log(mac: &Mac, p: &str) -> bool {
         at = crate::place::up(at);
     }
 }
+/// Whether a file is more than the talk and its records. What is not known counts as made: better one too many kept.
+fn made(n: &str) -> bool {
+    let end = n.rsplit_once('.').map_or("", |x| x.1).to_ascii_lowercase();
+    let number = !end.is_empty() && end.bytes().all(|b| b.is_ascii_digit());
+    n != ".DS_Store" && !number && !matches!(end.as_str(), "jsonl" | "json" | "txt" | "log" | "md" | "resolved" | "pb" | "db" | "db-wal" | "db-shm" | "lock")
+}
 fn texty(n: &str) -> bool {
     n.rsplit_once('.').is_some_and(|(s, x)| !s.is_empty() && ["jsonl", "json", "txt", "log", "md", "html", "csv", "xml"].contains(&x))
 }
@@ -137,14 +149,16 @@ struct Heap {
     /// Where its title can be read.
     read: Vec<String>,
     project: String,
+    made: u64,
 }
 
 impl Heap {
     fn new(maker: Maker) -> Heap {
-        Heap { maker, bits: vec![], logs: vec![], files: 0, size: 0, used: 0, born: i64::MAX, read: vec![], project: String::new() }
+        Heap { maker, bits: vec![], logs: vec![], files: 0, size: 0, used: 0, born: i64::MAX, read: vec![], project: String::new(), made: 0 }
     }
     fn file(&mut self, p: &str, e: &Entry, now: i64) {
         self.files += 1;
+        self.made += made(&e.name) as u64;
         self.size += e.alloc;
         self.used = self.used.max(e.changed);
         self.born = self.born.min(e.born.min(e.changed));
@@ -268,7 +282,7 @@ pub fn talks(mac: &Mac, now: i64, old: &[Talk]) -> Vec<Talk> {
     let mut v: Vec<(String, Heap)> = all.into_iter().filter(|(_, h)| h.files > 0 && h.size > 0).collect();
     v.sort_by(|a, b| b.1.size.cmp(&a.1.size).then_with(|| a.0.cmp(&b.0)));
     let one = |(id, h): &(String, Heap)| -> Talk {
-        let mut t = Talk { id: id.clone(), maker: h.maker, title: String::new(), said: String::new(), project: String::new(), born: h.born.min(h.used), used: h.used, size: h.size, files: h.files, bits: h.bits.clone(), logs: h.logs.clone(), save: 0 };
+        let mut t = Talk { id: id.clone(), maker: h.maker, title: String::new(), said: String::new(), project: String::new(), born: h.born.min(h.used), used: h.used, size: h.size, files: h.files, bits: h.bits.clone(), logs: h.logs.clone(), save: 0, made: h.made };
         t.bits.sort_by(|a, b| b.size.cmp(&a.size).then_with(|| a.path.cmp(&b.path)));
         t.logs.sort_by(|a, b| b.size.cmp(&a.size).then_with(|| a.path.cmp(&b.path)));
         if let Some(o) = known.get(id.as_str()).filter(|o| o.used == t.used && o.files == t.files) {

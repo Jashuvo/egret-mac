@@ -8,7 +8,7 @@ use crate::scan::{Node, Scan, Work};
 use crate::tools::{Bins, Docker, Runtime, Sim, Store};
 
 /// Raised whenever what is written changes its shape: a file of another number is left unread.
-const SHAPE: u32 = 3;
+const SHAPE: u32 = 4;
 const HEAD: &[u8; 8] = b"EgretMem";
 
 pub trait Keep: Sized {
@@ -195,7 +195,7 @@ impl Keep for crate::talks::Maker {
 }
 
 kept!(crate::talks::Bit { path, ino, size });
-kept!(crate::talks::Talk { id, maker, title, said, project, born, used, size, files, bits, logs, save });
+kept!(crate::talks::Talk { id, maker, title, said, project, born, used, size, files, bits, logs, save, made });
 kept!(Work { documents, designs, media, keys, repos, such_as });
 kept!(Node { name, kind, size, frees, listed, files, changed, born, cloud, closed, ino, odd, work, kids });
 kept!(Scan { top, closed, projects, secs, stopped });

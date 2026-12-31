@@ -456,7 +456,7 @@ fn talks() -> Vec<Talk> {
             _ => format!("/Users/sam/.gemini/antigravity-cli/brain/{id}"),
         };
         let b = Bit { path: p, ino: 1, size: mb * 1_000_000 };
-        Talk { id: format!("{n}"), maker, title: title.into(), said: format!("{title}. Keep it simple, and tell me what you changed."), project: if project.is_empty() { String::new() } else { format!("/Users/sam/{project}") }, born: NOW - (d + 3) * DAY, used: NOW - d * DAY, size: mb * 1_000_000, files: 16, bits: vec![b.clone()], logs: vec![b], save: save * 1_000_000 }
+        Talk { id: format!("{n}"), maker, title: title.into(), said: format!("{title}. Keep it simple, and tell me what you changed."), project: if project.is_empty() { String::new() } else { format!("/Users/sam/{project}") }, born: NOW - (d + 3) * DAY, used: NOW - d * DAY, size: mb * 1_000_000, files: 16, bits: vec![b.clone()], logs: vec![b], save: save * 1_000_000, made: 0 }
     };
     let mut v = vec![
         t(1, Maker::Claude, "Website: new front page", "code/website", 1840, 6, 1500),

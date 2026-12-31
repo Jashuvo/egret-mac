@@ -157,13 +157,18 @@ fn two_copies_of_an_app_keep_the_data() {
 #[test]
 fn old_conversations_are_offered_and_new_ones_stay() {
     let f = Fake::new();
-    f.file("~/.gemini/antigravity-cli/brain/0a1b2c3d-0000-4000-8000-0123456789ab/a", 80 * MB).file("~/.gemini/antigravity-cli/brain/1a1b2c3d-0000-4000-8000-0123456789ab/a", 80 * MB).old("~/.gemini/antigravity-cli/brain/0a1b2c3d-0000-4000-8000-0123456789ab", 90);
+    f.file("~/.gemini/antigravity-cli/brain/0a1b2c3d-0000-4000-8000-0123456789ab/a.log", 80 * MB).file("~/.gemini/antigravity-cli/brain/1a1b2c3d-0000-4000-8000-0123456789ab/a.log", 80 * MB).old("~/.gemini/antigravity-cli/brain/0a1b2c3d-0000-4000-8000-0123456789ab", 90);
+    // One as old, with a film in it that may be nowhere else.
+    let film = "~/.gemini/antigravity-cli/brain/2a1b2c3d-0000-4000-8000-0123456789ab";
+    f.file(&format!("{film}/clip.mp4"), 90 * MB).old(film, 90);
     let r = f.find();
     let i = get(&r, "oldtalks");
     assert!(!i.ticked && near(i.size, 80 * MB) && i.ways[0].jobs.len() == 1);
+    assert!(i.why.iter().any(|w| w.starts_with("1 more holds files")), "{:?}", i.why);
     let o = clean::run(&f.mac, &[Step::of(i, 0).unwrap()], &f, &Going::default(), &|_, _| {});
     assert_eq!(o.done[0].moved.len(), 1);
-    assert!(f.there("~/.gemini/antigravity-cli/brain/1a1b2c3d-0000-4000-8000-0123456789ab/a") && !f.there("~/.gemini/antigravity-cli/brain/0a1b2c3d-0000-4000-8000-0123456789ab"));
+    assert!(f.there("~/.gemini/antigravity-cli/brain/1a1b2c3d-0000-4000-8000-0123456789ab/a.log") && !f.there("~/.gemini/antigravity-cli/brain/0a1b2c3d-0000-4000-8000-0123456789ab"));
+    assert!(f.there(&format!("{film}/clip.mp4")));
 }
 
 #[test]

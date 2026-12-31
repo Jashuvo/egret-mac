@@ -1012,9 +1012,9 @@ impl<'a> Finder<'a> {
         };
         let app = |v: &[&crate::talks::Talk]| v.first().map_or("", |t| t.maker.app());
 
-        let old: Vec<_> = quiet.iter().copied().filter(|t| days(t.used, self.w.now) >= LONG).collect();
+        let (held, old): (Vec<_>, Vec<_>) = quiet.iter().copied().filter(|t| days(t.used, self.w.now) >= LONG).partition(|t| t.holds().is_some());
         if !old.is_empty() {
-            let mut i = item("oldtalks".into(), "Old conversations with AI agents".into(), "Conversations you left alone for two months, with the files the agents made in them.", (app(&old), &fmt::list(&who(&old))), Cat::Ai, Class::Ask);
+            let mut i = item("oldtalks".into(), "Old conversations with AI agents".into(), "Conversations you left alone for two months. Those with pictures, films or other files made in them are not among these.", (app(&old), &fmt::list(&who(&old))), Cat::Ai, Class::Ask);
             let mut jobs = vec![];
             for t in &old {
                 i.changed = i.changed.max(t.used);
@@ -1031,6 +1031,9 @@ impl<'a> Finder<'a> {
             i.listed = i.size;
             i.place = i.parts.first().map(|p| up(&p.path).to_string()).unwrap_or_default();
             i.why.push(format!("{} that nothing touched for {LONG} days", count(old.len() as u64, "conversation")));
+            if !held.is_empty() {
+                i.why.push(format!("{} more {} files made in them, so I leave those out. They are under AI Chats", held.len(), if held.len() == 1 { "holds" } else { "hold" }));
+            }
             i.ways.push(Way { name: TO_TRASH.into(), gone: "You can't go back to those conversations. Your projects stay as they are.".into(), frees: i.frees, back: Back::Never, jobs });
             self.add(i);
         }

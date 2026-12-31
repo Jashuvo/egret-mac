@@ -69,6 +69,28 @@ fn a_chat_that_goes_on_stays() {
 }
 
 #[test]
+fn a_chat_with_things_made_in_it_never_goes_along() {
+    let f = Fake::new();
+    let g = "~/.gemini/antigravity-cli/brain";
+    f.file(&format!("{g}/{A}/a.log"), 5 * MB).file(&format!("{g}/{B}/a.log"), 5 * MB).file(&format!("{g}/{B}/poster.PNG"), 6 * MB).old("~/.gemini", 80);
+    let mut d = desk(&f);
+    // Not among the old ones, and not when everything is picked.
+    d.press(Act::Older(30));
+    assert_eq!(d.picked().len(), 1);
+    d.pick(d.lines().into_iter().map(|l| l.id).collect());
+    let (steps, kept) = d.trash_steps();
+    assert!(steps.len() == 1 && kept.len() == 1 && kept[0].1.contains("1 file"), "{kept:?}");
+    let Want::Run(s) = d.press(Act::Trash) else { panic!() };
+    run(&f, &mut d, &s);
+    assert!(f.there(&format!("{g}/{B}/poster.PNG")) && !f.there(&format!("{g}/{A}")));
+    // By itself it can go, to the Trash.
+    d.pick(d.lines().into_iter().map(|l| l.id).collect());
+    let Want::Run(s) = d.press(Act::Trash) else { panic!() };
+    run(&f, &mut d, &s);
+    assert!(!f.there(&format!("{g}/{B}")) && f.there(&format!("~/.Trash/{B}/poster.PNG")));
+}
+
+#[test]
 fn what_is_in_the_trash_goes_no_further() {
     let f = Fake::new();
     f.file("~/.Trash/old.mov", 30 * MB).file("~/Movies/a/clip.mov", 30 * MB).file("~/Movies/b/clip.mov", 40 * MB);

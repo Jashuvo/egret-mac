@@ -14,6 +14,8 @@ mod menus;
 #[cfg(target_os = "macos")]
 mod quick;
 #[cfg(target_os = "macos")]
+mod pack;
+#[cfg(target_os = "macos")]
 mod sys;
 #[cfg(target_os = "macos")]
 mod util;

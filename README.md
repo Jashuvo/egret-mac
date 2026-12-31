@@ -34,9 +34,10 @@ flowchart LR
 
 **Egret deletes files.** It is careful, but it is young:
 
-- **3.0.0, the version here,** passes its tests on macOS 27, on pretend disks, and builds with Apple's tools. It has looked at and cleaned a real disk on one Mac with an Apple chip and macOS 27, and cleared about 5 GB there. That build came before the Shrink fix in the [changes](CHANGELOG.md).
-- **1.0.0 and 2.0.0** ran on one Mac with an Apple chip and macOS 27, and freed about 40 GB there.
-- **Shrink** (keeping AI chats in less room) has never been used on real chats. Only the macOS command behind it was tried, on one made-up file.
+- **3.1.0, the version here,** passes its tests on macOS 27, on pretend disks, and builds with Apple's tools. Nobody has cleaned a real disk with it yet.
+- **3.0.0** looked at and cleaned a real disk on one Mac with an Apple chip and macOS 27, and cleared about 5 GB there. Its Shrink saved little or nothing.
+- **1.0.0 and 2.0.0** ran on the same Mac, and freed about 40 GB there.
+- **Shrink** was measured on copies of seven real chats, which came out 27 to 45% smaller and the same letter for letter. The button itself has not been used on real chats yet.
 
 Have a backup, such as Time Machine, before you let it clear anything, and look at the list before you press Clean. As the [licence](LICENSE) says, there is no warranty.
 
@@ -74,7 +75,7 @@ These are Egret's own windows on a Mac. The disk, files, chats and sizes in them
 
 ## What it will never touch
 
-Keychains, mail, messages, photo libraries, iCloud, passwords and macOS itself. What might be your own work is never ticked for you and only goes to the Trash. Nothing is done as administrator. The full rules are in [SECURITY.md](SECURITY.md).
+Keychains, mail, messages, photo libraries, iCloud, passwords and macOS itself. What might be your own work is never ticked for you and only goes to the Trash. An AI chat with pictures, films or documents made in it never goes along with others. Nothing is done as administrator. The full rules are in [SECURITY.md](SECURITY.md).
 
 ## Build it
 

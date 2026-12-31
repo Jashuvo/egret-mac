@@ -20,7 +20,7 @@ https://github.com/Jashuvo/egret-mac
 
 Egret lists what takes room on a Mac's disk and says in plain words what each thing is, whose it is, and what happens when it goes. It knows about a hundred kinds of space, including simulators, Docker's disk, package caches and the chats AI tools keep. Anything that might be your own work is never ticked for you and only goes to the Trash.
 
-Limits, up front: it deletes files, so have a backup. Version 3 passes its tests on pretend disks and has cleaned a real one, but only on one Mac. Shrinking AI chats has never been used on real chats. Apple chips only. There is no ready-made download, so you build it with one script. Please read the list before you press Clean, and tell me what it gets wrong.
+Limits, up front: it deletes files, so have a backup. Version 3 has cleaned a real disk, but only on one Mac. Shrinking AI chats was tried on copies of real chats only. Apple chips only. There is no ready-made download, so you build it with one script. Please read the list before you press Clean, and tell me what it gets wrong.
 
 https://github.com/Jashuvo/egret-mac
 
@@ -30,6 +30,6 @@ https://github.com/Jashuvo/egret-mac
 
 Egret lists what takes room on a Mac's disk and says in plain words what each thing is, whose it is, and what happens when it goes. It knows about a hundred kinds of space, including simulators, Docker's disk, package caches and the chats AI tools keep. Anything that might be your own work is never ticked for you and only goes to the Trash.
 
-Limits, up front: it deletes files, so have a backup. Version 3 passes its tests on pretend disks and has cleaned a real one, but only on one Mac. Shrinking AI chats has never been used on real chats. Apple chips only. There is no ready-made download, so you build it with one script. Please read the list before you press Clean, and tell me what it gets wrong.
+Limits, up front: it deletes files, so have a backup. Version 3 has cleaned a real disk, but only on one Mac. Shrinking AI chats was tried on copies of real chats only. Apple chips only. There is no ready-made download, so you build it with one script. Please read the list before you press Clean, and tell me what it gets wrong.
 
 Free and open source (MIT): https://github.com/Jashuvo/egret-mac

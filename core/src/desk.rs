@@ -714,7 +714,7 @@ impl Desk {
                 self.page = Page::Talks;
                 self.search[at(Page::Talks)].clear();
                 self.toast = None;
-                self.picked[at(Page::Talks)] = self.talks().iter().filter(|t| days(t.used, self.now) >= d).map(|t| t.id.clone()).collect();
+                self.picked[at(Page::Talks)] = self.talks().iter().filter(|t| days(t.used, self.now) >= d && t.holds().is_none()).map(|t| t.id.clone()).collect();
                 Want::Show
             }
             Act::Undo => self.last_undo().map_or(Want::Nothing, Want::PutBack),
@@ -931,8 +931,12 @@ impl Desk {
         let step = |title: String, app: &str, frees: u64, jobs: Vec<Job>| Step { title, app: app.into(), way: Way { name: "Move to Trash".into(), gone: String::new(), frees, back: Back::Never, jobs } };
         match self.page {
             Page::Talks => {
-                for t in self.picked_talks() {
-                    if t.warm(self.now) {
+                let all = self.picked_talks();
+                for t in &all {
+                    // By itself it was surely meant. Among many it may have been overlooked.
+                    if let Some(why) = t.holds().filter(|_| all.len() > 1) {
+                        kept.push((t.title.clone(), why));
+                    } else if t.warm(self.now) {
                         kept.push((t.title.clone(), "Something wrote to it in the last hour, so it may still be going on.".into()));
                     } else {
                         v.push(step(t.title.clone(), "", t.size, t.bits.iter().map(|b| Job::Talk { path: b.path.clone(), ino: b.ino }).collect()));

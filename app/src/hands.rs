@@ -37,8 +37,7 @@ impl Hands for Real {
     }
     /// macOS's own copying tool makes the copy, and squeezes what it writes.
     fn squeeze(&self, from: &str, to: &str) -> Result<(), String> {
-        // Without --noclone, ditto makes a clone on APFS, which is as large as the old file.
-        sys::run(&sys::words(&["/usr/bin/ditto", "--noclone", "--hfsCompression", from, to]), 600).map(|_| ())
+        crate::pack::squeeze(from.as_ref(), to.as_ref())
     }
     fn swap(&self, a: &str, b: &str) -> Result<(), String> {
         let c = |p: &str| std::ffi::CString::new(p).map_err(|e| e.to_string());

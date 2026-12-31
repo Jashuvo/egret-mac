@@ -481,6 +481,10 @@ impl Desk {
             p.pair("Could shrink by", &format!("about {}", size(t.save)), None, &None);
         }
         p.gap(6.0);
+        if let Some(why) = t.holds() {
+            p.text(&why, Font::Small, Paint::Second);
+            p.gap(12.0);
+        }
         if t.warm(self.now) {
             p.text("Something wrote to it in the last hour, so I leave it alone for now.", Font::Small, Paint::Second);
             p.gap(12.0);

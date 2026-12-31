@@ -10,7 +10,7 @@
 - `rules.rs` knows about 100 places and what each is. `find.rs` knows the rest (Docker, emulators, simulators, projects, apps that are gone, old versions, snapshots, big files) and makes the list. `known.rs` has names for large places no rule speaks of.
 - `apps.rs` says whose a folder is, and whether that app is still there. `roster.rs` lists each app with all its files.
 - `guard.rs` is the last look before anything goes. `remove.rs` erases, never through a link nor on to another disk. `clean.rs` does what was chosen, with the Trash, undo and history.
-- `talks.rs` lists conversations with AI tools by name. `squeeze.rs` keeps their text in less room with macOS's own file compression, compared letter by letter before it takes the file's place.
+- `talks.rs` lists conversations with AI tools by name. `squeeze.rs` keeps their text in less room with macOS's own file compression (written by `app/src/pack.rs`), compared letter by letter before it takes the file's place.
 - `facts.rs` holds all that one look learned, `live.rs` keeps it true after each step, and `keep.rs` writes it down, so the app opens with the last look. Raise `SHAPE` in `keep.rs` whenever a type it writes changes.
 - `desk.rs` holds the pages as lines for a table, and `press(Act) -> Want` says what the Mac side has to do. `draw.rs` and `scene.rs` are the drawn parts, as shapes and words.
 

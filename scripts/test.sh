@@ -18,6 +18,7 @@ if [ "$free" -lt "$need" ]; then
   exit 1
 fi
 cargo test --locked -p egret-core -- --test-threads=1
+if [ "$(uname)" = Darwin ]; then cargo test --locked -p egret; fi
 if [ "${1:-}" = chance ]; then
   cargo test --locked -p egret-core --test chance -- --ignored --test-threads=1
 fi

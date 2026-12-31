@@ -1,24 +1,68 @@
+![Egret: see what fills your Mac, and get the room back](docs/pictures/banner.png)
+
 # Egret
 
-<img src="docs/icon.png" width="96" alt="Egret's icon">
+[![Tests](https://github.com/Jashuvo/egret-mac/actions/workflows/ci.yml/badge.svg)](https://github.com/Jashuvo/egret-mac/actions)
+![macOS: 14 or later](https://img.shields.io/badge/macOS-14_or_later-black)
+![Rust: Apple controls](https://img.shields.io/badge/Rust-Apple_controls-b7410e)
+![Chips: Apple only](https://img.shields.io/badge/Chips-Apple_only-555)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
-Shows what fills your Mac's disk, in plain words, and clears what can go. It knows about a hundred kinds of space: caches, old updates, simulators, emulators, Docker's disk, build folders, and the long memory of AI tools.
+[Read this first](#read-this-first) · [Screenshots](#screenshots) · [What it does](#what-it-does) · [What it never touches](#what-it-will-never-touch) · [Build it](#build-it)
 
-Written in Rust on Apple's own controls. No account, no statistics, nothing goes online.
+Shows what fills your Mac's disk, in plain words, and clears what can go. It knows about a hundred kinds of space: caches, old updates, simulators, emulators, Docker's disk, build folders, and the long memory of AI tools. No account, no statistics, nothing goes online.
 
-![A drawn preview of the first page](docs/preview.png)
+| Who it is for | What you get |
+|---|---|
+| Your disk is full and you don't know why | Every large thing by name, with what it is and whose it is |
+| You build software | Simulators, build folders and package caches in one list |
+| You use AI tools every day | Their chats by name, with the room each one takes |
 
-*This is a drawing of the first page with made-up data, made without a Mac. The real app uses Apple's font, icons and glass.*
+## How it works
+
+```mermaid
+flowchart LR
+  A[Looks at the disk,<br/>changes nothing] --> B[One list, in plain words]
+  B --> C{You tick and<br/>press Clean}
+  C --> D[Caches that come back<br/>by themselves: cleared]
+  C --> E[Anything that might be<br/>your work: to the Trash]
+  D --> F[Removed: what went,<br/>and the way back]
+  E --> F
+```
 
 ## Read this first
 
 **Egret deletes files.** It is careful, but it is young:
 
-- **3.0.0, the version here,** passes its tests on macOS 27, on pretend disks, and builds with Apple's tools. Nobody has opened it on a real Mac yet.
+- **3.0.0, the version here,** passes its tests on macOS 27, on pretend disks, and builds with Apple's tools. Its windows have been opened on one Mac, in a test copy with a made-up disk, which is where the pictures come from. Nobody has let this version look at or clean a real disk yet.
 - **1.0.0 and 2.0.0** ran on one Mac with an Apple chip and macOS 27, and freed about 40 GB there.
 - **Shrink** (keeping AI chats in less room) has never been used on real chats. Only the macOS command behind it was tried, on one made-up file.
 
 Have a backup, such as Time Machine, before you let it clear anything, and look at the list before you press Clean. As the [licence](LICENSE) says, there is no warranty.
+
+## Screenshots
+
+### Free Up Space
+
+![A list of what is safe to clean, with sizes and an explanation for each](docs/pictures/1-free-up-space.png)
+
+### AI Chats
+
+![Conversations with AI tools by name, with their sizes](docs/pictures/2-ai-chats.png)
+
+### Files
+
+![Folders by size beside a round map of the disk](docs/pictures/3-files.png)
+
+### Apps
+
+![Apps with everything they keep, and one picked](docs/pictures/4-apps.png)
+
+### In the dark
+
+![The first page in dark colours](docs/pictures/5-dark.png)
+
+These are Egret's own windows on a Mac. The disk, files, chats and sizes in them are made up, and the names of real apps are only there as examples.
 
 ## What it does
 

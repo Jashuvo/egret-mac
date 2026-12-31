@@ -28,7 +28,7 @@ scripts/test.sh chance   # and disks made by chance, with every button pressed
 - `tests/mac.rs` is a developer's Mac, `tests/tricks.rs` has disks made to mislead it, `tests/talks.rs` seven ways for shrinking to go wrong, `tests/live.rs` compares the kept picture with a new look.
 - `tests/chance.rs` makes disks out of names that mean something, with a person's own files strewn in between, and presses everything. Nothing of the person's may be gone, and what went to the Trash has to come back as it was.
 
-The made-up disks take real room, up to 15 GB for a moment, so `test.sh` checks for that first. `EGRET_ROUNDS`, `EGRET_SEED` and `EGRET_AT_ONCE` choose how many random disks, which ones, and how many at a time. So far the tests have only run on Linux. They compile for the Mac as well, where `bulk.rs` reads folders in a faster way.
+The made-up disks take real room, up to 15 GB for a moment, so `test.sh` checks for that first. `EGRET_ROUNDS`, `EGRET_SEED` and `EGRET_AT_ONCE` choose how many random disks, which ones, and how many at a time. The tests run on Linux and on the Mac, where `bulk.rs` reads folders in a faster way.
 
 ## Looking at the pages without a Mac
 

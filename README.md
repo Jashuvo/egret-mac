@@ -34,7 +34,7 @@ flowchart LR
 
 **Egret deletes files.** It is careful, but it is young:
 
-- **3.0.0, the version here,** passes its tests on macOS 27, on pretend disks, and builds with Apple's tools. Its windows have been opened on one Mac, in a test copy with a made-up disk, which is where the pictures come from. Nobody has let this version look at or clean a real disk yet.
+- **3.0.0, the version here,** passes its tests on macOS 27, on pretend disks, and builds with Apple's tools. It has looked at and cleaned a real disk on one Mac with an Apple chip and macOS 27, and cleared about 5 GB there. That build came before the Shrink fix in the [changes](CHANGELOG.md).
 - **1.0.0 and 2.0.0** ran on one Mac with an Apple chip and macOS 27, and freed about 40 GB there.
 - **Shrink** (keeping AI chats in less room) has never been used on real chats. Only the macOS command behind it was tried, on one made-up file.
 

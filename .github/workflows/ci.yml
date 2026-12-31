@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: Make room on GitHub's computer by removing tools these tests don't use
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
       - name: Find the disk with the most room, since the tests make whole made-up disks
         run: |
           sudo mkdir -p /mnt/egret && sudo chown "$USER" /mnt/egret

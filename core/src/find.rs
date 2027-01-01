@@ -733,6 +733,9 @@ impl<'a> Finder<'a> {
                 if !r.proof.is_empty() && !r.proof.iter().any(|x| self.w.mac.exists(&join(&p, x))) {
                     continue;
                 }
+                if r.id == "updates" && waiting(n, self.w.now, 0) {
+                    continue;
+                }
                 if r.idle > 0 && n.kind == Kind::File && days(n.changed, self.w.now) < r.idle as i64 {
                     continue;
                 }
@@ -1208,7 +1211,7 @@ impl<'a> Finder<'a> {
                         if k.who.1 == "npm" && self.w.bins.npm.is_some() && crate::tools::npm_name(&name) && !["npm", "corepack"].contains(&name.as_str()) {
                             i.class = Class::Ask;
                             i.hint.clear();
-                            i.ways.push(Way { name: "Uninstall".into(), gone: format!("The command goes. npm install -g {name} brings it back, without anything it kept inside its own folder."), frees: left, back: Back::Never, jobs: vec![Job::Tool(Do::Npm(name.clone()))] });
+                            i.ways.push(Way { name: "Uninstall".into(), gone: format!("The command goes. npm install -g {name} brings it back, without anything it kept inside its own folder."), frees: left, back: Back::Never, jobs: vec![Job::Tool(Do::Npm(name.clone(), p.clone()))] });
                         }
                         i.why.push("I know this place and what is kept there".into());
                         i
@@ -1635,4 +1638,14 @@ fn buckets(w: &World, items: &[Item], unseen: u64) -> Vec<Bucket> {
     }
     out.push(done("System Data", sys));
     out
+}
+
+/// Whether an update among these came so lately that it may still wait to be installed, as most do until the app quits.
+/// The files inside are as old as the day they were built, so the folder they came in is what tells.
+fn waiting(n: &Node, now: i64, deep: u32) -> bool {
+    const NEW: i64 = 3;
+    n.kids.iter().any(|k| match k.kind {
+        Kind::Dir => days(k.born, now) < NEW || deep < 3 && waiting(k, now, deep + 1),
+        _ => k.size >= MB && days(k.changed, now) < NEW,
+    })
 }

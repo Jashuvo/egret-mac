@@ -14,8 +14,9 @@ pub enum Do {
     /// A snapshot by its date, "2026-12-30-181500".
     Snapshot(String),
     Brew,
-    /// A program someone installed for the command line with npm.
-    Npm(String),
+    /// A program someone installed for the command line with npm, and the folder it lies in. A Mac can have more than
+    /// one npm, and each looks only in its own place unless it is told.
+    Npm(String, String),
     /// Conda's downloads that no set-up environment uses.
     Conda,
 }
@@ -36,8 +37,15 @@ impl Do {
             Do::SimRuntime(id) if uuid(id) => v("/usr/bin/xcrun", &["simctl", "runtime", "delete", id]),
             Do::Snapshot(d) if date(d) => v("/usr/bin/tmutil", &["deletelocalsnapshots", d]),
             Do::Brew => v(bin.brew.as_deref()?, &["cleanup"]),
-            Do::Npm(n) if npm_name(n) => v(bin.npm.as_deref()?, &["uninstall", "--global", n]),
+            Do::Npm(n, at) if npm_name(n) => v(bin.npm.as_deref()?, &["uninstall", "--global", "--prefix", at.strip_suffix(&format!("/lib/node_modules/{n}")).filter(|p| p.starts_with('/'))?, n]),
             Do::Conda => v(bin.conda.as_deref()?, &["clean", "--all", "--yes"]),
+            _ => None,
+        }
+    }
+    /// What has to be gone afterwards. A tool can say it is done and have done nothing.
+    pub fn takes(&self) -> Option<&str> {
+        match self {
+            Do::Npm(_, at) => Some(at),
             _ => None,
         }
     }

@@ -1,6 +1,6 @@
 [package]
 name = "egret"
-version = "3.1.0"
+version = "3.1.1"
 edition = "2021"
 license = "MIT"
 description = "Shows what fills a Mac's disk, in plain words, and clears what can go"

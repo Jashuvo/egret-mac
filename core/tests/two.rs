@@ -220,3 +220,38 @@ fn the_ring_adds_up() {
     assert_eq!(h.kids[0].name, "Movies");
     assert_eq!(h.kids[0].hue, tree::HUES[0]);
 }
+
+#[test]
+fn what_was_cleaned_does_not_come_back() {
+    let mut f = Fake::new();
+    f.has("com.x.y", "Y").has("com.old.app", "Old");
+    // An update that came today waits until its app quits. One from last month was forgotten.
+    f.file("~/Library/Caches/com.x.y.ShipIt/update.AB12/Y.app/Contents/x", 90 * MB).file("~/Library/Caches/com.old.app.ShipIt/update.CD34/Old.app/Contents/x", 70 * MB);
+    f.old("~/Library/Caches/com.old.app.ShipIt", 40);
+    // Homebrew's lists are made again at its next command, its installers are not.
+    f.file("~/Library/Caches/Homebrew/api/formula.json", 45 * MB).file("~/Library/Caches/Homebrew/downloads/go.tar.gz", 80 * MB);
+    let r = f.find();
+    let paths = |id: &str| get(&r, id).ways[0].jobs.iter().filter_map(|j| match j { Job::Erase { path, .. } => Some(path.clone()), _ => None }).collect::<Vec<_>>();
+    assert_eq!(paths("updates"), ["/Users/j/Library/Caches/com.old.app.ShipIt"]);
+    assert_eq!(paths("brewcache"), ["/Users/j/Library/Caches/Homebrew/downloads"]);
+    let steps: Vec<Step> = r.items.iter().filter(|i| i.ticked).map(|i| Step::of(i, 0).unwrap()).collect();
+    clean::run(&f.mac, &steps, &f, &Going::default(), &|_, _| {});
+    assert!(f.there("~/Library/Caches/com.x.y.ShipIt/update.AB12/Y.app/Contents/x") && f.there("~/Library/Caches/Homebrew/api/formula.json"));
+    assert!(!f.there("~/Library/Caches/com.old.app.ShipIt/update.CD34/Old.app/Contents/x") && !f.there("~/Library/Caches/Homebrew/downloads/go.tar.gz"));
+}
+
+#[test]
+fn a_tool_that_did_nothing_is_found_out() {
+    let f = Fake::new();
+    f.file("/opt/homebrew/lib/node_modules/sometool/x", 220 * MB);
+    let r = f.find();
+    let i = r.items.iter().find(|i| i.title.starts_with("sometool")).unwrap();
+    let go = || clean::run(&f.mac, &[Step::of(i, 0).unwrap()], &f, &Going::default(), &|_, _| {}).done.remove(0);
+    // The made-up npm says it is done and does nothing.
+    let d = go();
+    assert!(d.nothing() && d.left[0].1.contains("still there"), "{d:?}");
+    assert_eq!(f.ran.borrow()[0], "npm uninstall --global --prefix /opt/homebrew sometool");
+    std::fs::remove_dir_all(f.io("/opt/homebrew/lib/node_modules/sometool")).unwrap();
+    let d = go();
+    assert!(d.ran.len() == 1 && d.left.is_empty(), "{d:?}");
+}

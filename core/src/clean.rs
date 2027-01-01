@@ -192,6 +192,7 @@ fn job(mac: &Mac, s: &Step, j: &Job, now: &Now, hands: &dyn Hands, going: &Going
             }
         }
         Job::Tool(t) => match hands.run(t) {
+            Ok(_) if t.takes().is_some_and(|p| mac.exists(p)) => d.left.push((t.told(), "the tool said it was done, but it is still there".into())),
             Ok(_) => d.ran.push(t.told()),
             Err(e) => d.left.push((t.told(), e)),
         },

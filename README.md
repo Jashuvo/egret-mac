@@ -34,7 +34,7 @@ flowchart LR
 
 **Egret deletes files.** It is careful, but it is young:
 
-- **3.1.1, the version here,** passes its tests on macOS 27, on pretend disks, and builds with Apple's tools. Version 3.1.0 has cleaned a real disk once, on one Mac with an Apple chip and macOS 27; what 3.1.1 changed has not been used there yet.
+- **3.1.1, the version here,** passes its tests on macOS 27, on pretend disks, and builds with Apple's tools. Versions 3.1.0 and 3.1.1 have each cleaned a real disk once, on one Mac with an Apple chip and macOS 27.
 - **3.0.0** looked at and cleaned a real disk on one Mac with an Apple chip and macOS 27, and cleared about 5 GB there. Its Shrink saved little or nothing.
 - **1.0.0 and 2.0.0** ran on the same Mac, and freed about 40 GB there.
 - **Shrink** has been used once on real chats: 897 files went from 9.4 to 5.7 GB on that Mac, and all of them could still be read. Each copy is compared letter by letter before it takes the old file's place.

@@ -107,7 +107,9 @@ pub fn from_meta(name: String, odd: bool, m: &std::fs::Metadata, dev: u64) -> En
 }
 
 fn born(m: &std::fs::Metadata) -> i64 {
-    m.created().ok().and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok()).map_or(m.mtime(), |d| d.as_secs() as i64)
+    let t = m.created().ok().and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok()).map_or(m.mtime(), |d| d.as_secs() as i64);
+    // macOS moves this date back with an older "changed" date. Linux, where only the tests run, doesn't.
+    if cfg!(target_os = "macos") { t } else { t.min(m.mtime()) }
 }
 
 pub const DATALESS: u32 = 0x4000_0000;
